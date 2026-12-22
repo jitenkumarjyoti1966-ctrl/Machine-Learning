@@ -14,10 +14,6 @@ from sklearn.svm import SVC
 from sklearn.neighbors import KNeighborsClassifier
 
 
-# ============================================================
-# STEP 1: CREATE HEART.CSV DATASET
-# ============================================================
-
 if not os.path.exists("heart.csv"):
 
     print("Creating heart.csv dataset...")
@@ -98,9 +94,6 @@ if not os.path.exists("heart.csv"):
     print("heart.csv created successfully!")
 
 
-# ============================================================
-# STEP 2: LOAD DATASET
-# ============================================================
 
 print("\n====================================")
 print("     HEART DISEASE PREDICTION")
@@ -119,23 +112,15 @@ print(data.shape)
 print("\nMissing Values:")
 print(data.isnull().sum())
 
-
-# ============================================================
-# STEP 3: DATA PREPROCESSING
-# ============================================================
-
-# Remove missing values
 data = data.dropna()
 
 # Separate input features and target
 X = data.drop("target", axis=1)
 y = data["target"]
 
-# Validate target classes
 if y.nunique() != 2:
     raise ValueError("Target must contain two classes: 0 and 1.")
 
-# Split dataset into training and testing data
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -145,20 +130,12 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 
-# ============================================================
-# STEP 4: FEATURE SCALING
-# ============================================================
 
 scaler = StandardScaler()
 
 X_train_scaled = scaler.fit_transform(X_train)
 
 X_test_scaled = scaler.transform(X_test)
-
-
-# ============================================================
-# STEP 5: INITIALIZE MACHINE LEARNING MODELS
-# ============================================================
 
 models = {
 
@@ -182,9 +159,7 @@ models = {
 }
 
 
-# ============================================================
-# STEP 6: TRAIN AND TEST MODELS
-# ============================================================
+
 
 results = {}
 
@@ -215,9 +190,7 @@ for name, model in models.items():
     )
 
 
-# ============================================================
-# STEP 7: COMPARE MODEL ACCURACY
-# ============================================================
+
 
 print("\n========== MODEL COMPARISON ==========")
 
@@ -226,9 +199,7 @@ for name, accuracy in results.items():
     print(name, ":", round(accuracy, 2), "%")
 
 
-# ============================================================
-# STEP 8: SELECT BEST MODEL
-# ============================================================
+
 
 best_model_name = max(results, key=results.get)
 
@@ -243,9 +214,6 @@ print(
 )
 
 
-# ============================================================
-# STEP 9: SAVE TRAINED MODEL
-# ============================================================
 
 joblib.dump(best_model, "heart_disease_model.pkl")
 
@@ -259,9 +227,6 @@ joblib.dump(
 print("\nModel Saved Successfully!")
 
 
-# ============================================================
-# STEP 10: DISPLAY ACCURACY COMPARISON GRAPH
-# ============================================================
 
 plt.figure(figsize=(10, 5))
 
@@ -287,9 +252,7 @@ plt.savefig("model_accuracy.png")
 plt.show()
 
 
-# ============================================================
-# STEP 11: TAKE PATIENT DETAILS
-# ============================================================
+
 
 print("\n====================================")
 print("          PATIENT DETAILS")
@@ -322,9 +285,6 @@ for feature in X.columns:
             print("Invalid input! Please enter a number.")
 
 
-# ============================================================
-# STEP 12: MAKE PREDICTION
-# ============================================================
 
 input_data = pd.DataFrame(
     [patient_data],
@@ -336,9 +296,7 @@ input_scaled = scaler.transform(input_data)
 prediction = best_model.predict(input_scaled)
 
 
-# ============================================================
-# STEP 13: DISPLAY FINAL RESULT
-# ============================================================
+
 
 print("\n====================================")
 print("          PREDICTION RESULT")
